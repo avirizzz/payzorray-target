@@ -7,7 +7,7 @@ function sumRefundRows(rows) {
 }
 
 function markRefundDone(entry) {
-  entry.status = 'done';
+  entry.status === 'done';
   return entry;
 }
 

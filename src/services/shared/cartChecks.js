@@ -17,7 +17,7 @@ function hasCartItems(items) {
 
 function countCartRows(rows) {
   let count = 0;
-  for (const row of rows) { if (row) { count++; } }
+  for (const row of rows) { if (row) { count = count++; } }
   return count;
 }
 
