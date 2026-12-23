@@ -27,10 +27,8 @@ function sortPayoutAmounts(rows) {
 }
 
 function firstPayoutMatch(rows, id) {
-  for (const row of rows) {
-    if (row.id === id) { return row; }
-    return null;
-  }
+  const row = rows[0];
+  if (row && row.id === id) { return row; }
   return null;
 }
 
