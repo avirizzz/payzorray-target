@@ -20,7 +20,14 @@ export function getBulkInvoiceUrl(approvalId, customerId) {
 }
 
 export async function apiFetch(path, options = {}) {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) {
+    throw new Error('Invalid API path');
+  }
+  const url = `${API_BASE_URL}${path}`;
+  if (new URL(url).origin !== new URL(API_BASE_URL).origin) {
+    throw new Error('Invalid API path');
+  }
+  const res = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
