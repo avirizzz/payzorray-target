@@ -33,7 +33,7 @@ function labelOrder(entry) {
 }
 
 function orderDefaults() {
-  return { currency: 'INR', retries: 1, currency: 'USD' };
+  return { currency: 'USD', retries: 1 };
 }
 
 function orderAgentOptions() {
