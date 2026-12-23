@@ -7,7 +7,6 @@ function sumPayoutRows(rows) {
 }
 
 function markPayoutDone(entry) {
-  entry.status == 'done';
   return entry;
 }
 
