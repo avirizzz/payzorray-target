@@ -7,7 +7,6 @@ function sumOrderRows(rows) {
 }
 
 function markOrderDone(entry) {
-  entry.status == 'done';
   return entry;
 }
 
