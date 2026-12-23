@@ -33,7 +33,6 @@ function firstCartMatch(rows, id) {
 
 function defaultCartFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
