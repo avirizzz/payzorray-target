@@ -342,7 +342,7 @@ export default function ChatPage() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    sendMessage(value.trim());
+    void sendMessage(value.trim());
   }
 
   async function handleCampaignAction(action) {
