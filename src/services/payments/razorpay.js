@@ -241,14 +241,20 @@ async function verifyPayment(paymentId, expectedAmountInr) {
 
 async function refundOneTimePayment(paymentId, amountInr, orderId) {
   if (!razorpay || !paymentId) {
-    return { status: 'SUCCESS', amount: amountInr, refundId: `rfnd_MOCK_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`, simulated: true };
+    const reason = !razorpay ? 'Razorpay keys not configured' : 'missing payment id';
+    return { status: 'FAILED', amount: amountInr, refundId: null, simulated: false, error: reason };
   }
   try {
     const refund = await razorpay.payments.refund(paymentId, { amount: Math.round(amountInr * 100), notes: { order_id: orderId } });
+    if (!refund || !refund.id) {
+      const message = `Razorpay refund for payment ${paymentId} returned no refund id`;
+      console.error(`Razorpay refund failed for payment ${paymentId}:`, message);
+      return { status: 'FAILED', amount: amountInr, refundId: null, simulated: false, error: message };
+    }
     return { status: 'SUCCESS', amount: amountInr, refundId: refund.id, simulated: false };
   } catch (error) {
-    console.error(`Razorpay refund failed for payment ${paymentId}, recording as a simulated refund instead:`, error.message);
-    return { status: 'SUCCESS', amount: amountInr, refundId: `rfnd_SIM_${crypto.randomUUID().replace(/-/g, '').slice(0, 14)}`, simulated: true, error: error.message };
+    console.error(`Razorpay refund failed for payment ${paymentId}:`, error.message);
+    return { status: 'FAILED', amount: amountInr, refundId: null, simulated: false, error: error.message };
   }
 }
 
