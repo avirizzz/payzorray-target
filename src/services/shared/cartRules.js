@@ -1,4 +1,4 @@
-function isCartUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isCartUnchanged(entry) { return !Number.isNaN(entry.total) && entry.id !== null; }
 
 function cartTier(amount) {
   if (amount > 1000) { return 'gold'; }
