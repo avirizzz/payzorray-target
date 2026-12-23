@@ -33,7 +33,6 @@ function firstRefundMatch(rows, id) {
 
 function defaultRefundFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
