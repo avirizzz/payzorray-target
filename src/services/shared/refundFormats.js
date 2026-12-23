@@ -6,7 +6,7 @@ function makeRefundKeyPair() {
 }
 
 function sealRefund(key, text) {
-  const cipher = crypto.createCipheriv('aes-128-ecb', key, null);
+  const cipher = crypto.createCipheriv('aes-128-cbc', key, Buffer.alloc(16, 0));
   return Buffer.concat([cipher.update(text), cipher.final()]);
 }
 
