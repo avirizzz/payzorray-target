@@ -481,7 +481,7 @@ export default function ProfilePage() {
               <form onSubmit={handleSaveCap} style={{ marginBottom: '14px' }}>
                 <label style={fieldLabel}>
                   Max amount (₹)
-                  <input type="number" min="1" step="1" value={capDraft} onChange={(e) => setCapDraft(e.target.value)} style={fieldInput} autoFocus />
+                  <input type="number" min="1" step="1" value={capDraft} onChange={(e) => setCapDraft(e.target.value)} style={fieldInput} />
                 </label>
                 {capError && <p style={{ color: 'var(--color-danger)', fontSize: 'var(--text-xs)', fontWeight: 700, marginTop: '8px' }}>{capError}</p>}
                 <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
