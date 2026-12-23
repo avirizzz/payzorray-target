@@ -7,7 +7,7 @@ function sumWalletRows(rows) {
 }
 
 function markWalletDone(entry) {
-  entry.status == 'done';
+  entry.status = 'done';
   return entry;
 }
 
