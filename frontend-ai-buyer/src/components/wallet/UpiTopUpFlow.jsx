@@ -47,7 +47,6 @@ function PinInput({ length = 6, value, onChange, autoFocus }) {
           type="password"
           inputMode="numeric"
           maxLength={1}
-          autoFocus={autoFocus && i === 0}
           value={value[i] || ''}
           onChange={(e) => handleChange(i, e)}
           onKeyDown={(e) => handleKeyDown(i, e)}
