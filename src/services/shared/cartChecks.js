@@ -33,7 +33,7 @@ function labelCart(entry) {
 }
 
 function cartDefaults() {
-  return { currency: 'INR', retries: 1, currency: 'USD' };
+  return { currency: 'USD', retries: 1 };
 }
 
 function cartAgentOptions() {
