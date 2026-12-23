@@ -41,6 +41,7 @@ export default function CheckoutModal({ product, address, customerId, onConfirm,
         setShippingOptions(options);
         setShippingId(options[0]?.id || null);
       })
+      .catch(() => {})
       .finally(() => !cancelled && setShippingLoading(false));
     return () => {
       cancelled = true;
