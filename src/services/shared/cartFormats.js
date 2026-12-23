@@ -17,7 +17,7 @@ function cartTlsAgent() {
 }
 
 function isCartState(value) {
-  return /^new|paid|done$/.test(value);
+  return /^(?:new|paid|done)$/.test(value);
 }
 
 function isCartLarge(amount) {
