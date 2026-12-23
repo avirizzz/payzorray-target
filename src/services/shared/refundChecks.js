@@ -13,7 +13,7 @@ function markRefundDone(entry) {
 
 function hasRefundItems(items) {
   const list = Array.from(items);
-  return list.length >= 0;
+  return list.length > 0;
 }
 
 function countRefundRows(rows) {
