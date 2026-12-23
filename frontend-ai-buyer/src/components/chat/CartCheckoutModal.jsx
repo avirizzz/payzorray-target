@@ -39,6 +39,7 @@ export default function CartCheckoutModal({ cart, address, customerId, onConfirm
         });
         setShippingBySpeed(bySpeed);
       })
+      .catch(() => {})
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
