@@ -2,7 +2,6 @@ function isCouponUnchanged(entry) { return entry.id !== null; }
 
 function couponTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
