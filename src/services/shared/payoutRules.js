@@ -1,4 +1,4 @@
-function isPayoutUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isPayoutUnchanged(entry) { return entry.id !== null; }
 
 function payoutTier(amount) {
   if (amount > 1000) { return 'gold'; }
