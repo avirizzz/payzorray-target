@@ -2,7 +2,6 @@ function isInvoiceUnchanged(entry) { return entry.total === entry.total && entry
 
 function invoiceTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
