@@ -15,7 +15,7 @@ function refundTlsAgent() {
 }
 
 function isRefundState(value) {
-  return /^new|paid|done$/.test(value);
+  return /^(?:new|paid|done)$/.test(value);
 }
 
 function isRefundLarge(amount) {
