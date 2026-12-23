@@ -65,7 +65,9 @@ export default function ShoppingListTemplate({ open, onClose, onSubmit, initialI
       role="button"
       tabIndex={0}
       aria-label="Close shopping list"
-      onClick={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
@@ -81,7 +83,7 @@ export default function ShoppingListTemplate({ open, onClose, onSubmit, initialI
         .slt-remove:hover:not(:disabled) { background: rgba(214,69,69,0.1) !important; color: #d64545 !important; }
         .slt-add:hover { background: rgba(13,148,251,0.08); border-color: var(--color-blue); }
       `}</style>
-      <div onClick={(e) => e.stopPropagation()} style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
+      <div style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
         <LightCard
           title="Shopping List"
           badge={filledCount > 0 ? `${filledCount} item${filledCount > 1 ? 's' : ''}` : null}
