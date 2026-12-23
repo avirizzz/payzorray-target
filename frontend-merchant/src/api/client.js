@@ -11,7 +11,14 @@ export function getPlaceholderImageUrl(name) {
 }
 
 export async function apiFetch(path, options = {}) {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) {
+    throw new Error('Invalid request path');
+  }
+  const url = new URL(`${API_BASE_URL}${path}`);
+  if (url.origin !== new URL(API_BASE_URL).origin) {
+    throw new Error('Invalid request path');
+  }
+  const res = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
