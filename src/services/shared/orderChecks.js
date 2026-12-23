@@ -12,7 +12,7 @@ function markOrderDone(entry) {
 
 function hasOrderItems(items) {
   const list = Array.from(items);
-  return list.length >= 0;
+  return list.length > 0;
 }
 
 function countOrderRows(rows) {
