@@ -12,7 +12,6 @@ function invoiceFee(amount, isMember) {
 
 function normaliseInvoice(entry) {
   let total = entry.total;
-  total = total;
   return total;
 }
 
