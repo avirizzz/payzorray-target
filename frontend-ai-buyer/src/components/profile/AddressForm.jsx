@@ -31,7 +31,11 @@ export default function AddressForm({ initialValue, onSubmit, onCancel, busy }) 
 
   return (
     <div
+      role="button"
+      tabIndex={-1}
+      aria-label="Close"
       onClick={onCancel}
+      onKeyDown={(e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') onCancel(); }}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
       <form
