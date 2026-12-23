@@ -16,8 +16,7 @@ function normaliseRefund(entry) {
 
 function tidyRefundCode(code) {
   const text = String(code);
-  text.trim();
-  return text;
+  return text.trim();
 }
 
 function sortRefundAmounts(rows) {
