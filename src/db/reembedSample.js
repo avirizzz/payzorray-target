@@ -1,10 +1,15 @@
 require('dotenv').config();
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { supabase } = require('./index');
 const { embedTexts } = require('../services/ai/embeddings');
 const { stratifiedSample } = require('./marketplaceSeed/sample');
 
-const PROGRESS_PATH = '/private/tmp/claude-501/-Users-avirizzz-7-projects-Shopitforme/e602f414-7bde-4e89-a75d-83f881cae178/scratchpad/reembed_progress.json';
+const PROGRESS_DIR = path.join(os.homedir(), '.shopitforme', 'reembed-progress');
+fs.mkdirSync(PROGRESS_DIR, { recursive: true, mode: 0o700 });
+fs.chmodSync(PROGRESS_DIR, 0o700);
+const PROGRESS_PATH = path.join(PROGRESS_DIR, 'reembed_progress.json');
 function loadProgress() {
   try {
     return new Set(JSON.parse(fs.readFileSync(PROGRESS_PATH, 'utf8')));
@@ -13,7 +18,7 @@ function loadProgress() {
   }
 }
 function saveProgress(doneSet) {
-  fs.writeFileSync(PROGRESS_PATH, JSON.stringify([...doneSet]));
+  fs.writeFileSync(PROGRESS_PATH, JSON.stringify([...doneSet]), { mode: 0o600 });
 }
 
 const TARGET_TOTAL = 480;
