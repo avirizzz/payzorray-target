@@ -1,4 +1,4 @@
-function isOrderUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isOrderUnchanged(entry) { return !Number.isNaN(entry.total) && entry.id !== null; }
 
 function orderTier(amount) {
   if (amount > 1000) { return 'gold'; }
