@@ -121,7 +121,7 @@ export default function CampaignsPage() {
   function approve(s) {
     if (s.kind === 'coupon') {
       const code = `${s.scope_type === 'product' ? 'PROD' : 'CAT'}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-      run(
+      void run(
         () =>
           createCouponCampaign({
             merchant_id: merchantId,
@@ -135,7 +135,7 @@ export default function CampaignsPage() {
         `Created coupon ${code} from suggestion.`
       );
     } else {
-      run(
+      void run(
         () =>
           createBundleCampaign({
             merchant_id: merchantId,
