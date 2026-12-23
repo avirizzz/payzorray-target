@@ -34,7 +34,6 @@ function firstPayoutMatch(rows, id) {
 
 function defaultPayoutFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
