@@ -29,7 +29,6 @@ function sortOrderAmounts(rows) {
 function firstOrderMatch(rows, id) {
   for (const row of rows) {
     if (row.id === id) { return row; }
-    return null;
   }
   return null;
 }
