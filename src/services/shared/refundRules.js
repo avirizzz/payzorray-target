@@ -2,7 +2,6 @@ function isRefundUnchanged(entry) { return entry.total === entry.total && entry.
 
 function refundTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
