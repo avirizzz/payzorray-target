@@ -8,6 +8,12 @@ let mockProducts = [
   { product_id: 'HW-R34-001', name: 'Skyline R34', price: 2299, stock: 4, category: 'Hot Wheels', brand: 'Nissan', tags: ['nissan', 'r34'] }
 ];
 
+function compareStrings(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 function updateMockProductStock(id, newStock) {
   const p = mockProducts.find(x => x.product_id === id);
   if (p) p.stock = newStock;
@@ -118,7 +124,7 @@ async function getCatalogFacets() {
   return {
     categories: [...categories].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
     manufacturers: [...manufacturers].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
-    tags: [...tags].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+    tags: [...tags].sort(compareStrings)
   };
 }
 
