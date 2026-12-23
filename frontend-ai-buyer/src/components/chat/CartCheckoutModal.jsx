@@ -63,10 +63,15 @@ export default function CartCheckoutModal({ cart, address, customerId, onConfirm
 
   return (
     <div
-      onClick={onCancel}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
-      <div onClick={(e) => e.stopPropagation()} style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
+      <button
+        type="button"
+        aria-label="Close checkout"
+        onClick={onCancel}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(1,38,82,0.65)', border: 'none', padding: 0, margin: 0, cursor: 'default' }}
+      />
+      <div style={{ position: 'relative', maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
         <LightCard
           title="Cart Checkout"
           badge={`${cart.items.length} item${cart.items.length > 1 ? 's' : ''}`}
