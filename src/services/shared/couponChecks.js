@@ -34,7 +34,7 @@ function labelCoupon(entry) {
 }
 
 function couponDefaults() {
-  return { currency: 'INR', retries: 1, currency: 'USD' };
+  return { retries: 1, currency: 'USD' };
 }
 
 function couponAgentOptions() {
