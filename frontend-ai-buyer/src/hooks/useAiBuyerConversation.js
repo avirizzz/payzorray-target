@@ -32,6 +32,14 @@ export function merchantName(merchantId) {
   return MERCHANT_NAMES[merchantId] || merchantId || 'this vendor';
 }
 
+function generateConversationId() {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `CONV_${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 function traceLabel({ name, args }) {
   switch (name) {
     case 'search_products':
@@ -105,7 +113,7 @@ export function useAiBuyerConversation() {
     orderQuantity: 1,
     orderTotal: 0,
     wallet: { mandate: null, token: null },
-    conversationId: persisted.conversationId || `CONV_${globalThis.crypto.randomUUID()}`,
+    conversationId: persisted.conversationId || generateConversationId(),
     cart: persisted.cart || null,
     checkoutMode: 'single',
     shoppingListDraft: persisted.shoppingListDraft || null,
@@ -630,7 +638,7 @@ export function useAiBuyerConversation() {
         setCartPopupOpen(false);
         setMessages([]);
         agentHistory.current = [];
-        flow.current.conversationId = `CONV_${globalThis.crypto.randomUUID()}`;
+        flow.current.conversationId = generateConversationId();
         clearSession();
         return;
       }
