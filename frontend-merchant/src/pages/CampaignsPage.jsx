@@ -103,7 +103,7 @@ export default function CampaignsPage() {
 
   function submitBundle(e) {
     e.preventDefault();
-    run(
+    void run(
       () =>
         createBundleCampaign({
           merchant_id: merchantId,
