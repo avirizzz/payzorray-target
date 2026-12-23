@@ -12,7 +12,7 @@ function markPayoutDone(entry) {
 
 function hasPayoutItems(items) {
   const list = Array.from(items);
-  return list.length >= 0;
+  return list.length > 0;
 }
 
 function countPayoutRows(rows) {
