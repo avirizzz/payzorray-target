@@ -6,8 +6,10 @@ function makeRefundKeyPair() {
 }
 
 function sealRefund(key, text) {
-  const cipher = crypto.createCipheriv('aes-128-cbc', key, Buffer.alloc(16, 0));
-  return Buffer.concat([cipher.update(text), cipher.final()]);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-128-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(text), cipher.final()]);
+  return Buffer.concat([iv, encrypted, cipher.getAuthTag()]);
 }
 
 function refundTlsAgent() {
