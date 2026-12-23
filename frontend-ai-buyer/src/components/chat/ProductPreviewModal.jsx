@@ -116,7 +116,9 @@ export default function ProductPreviewModal({ productId, customerId, cartVendor,
       role="button"
       tabIndex={0}
       aria-label="Close product preview"
-      onClick={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
@@ -137,7 +139,6 @@ export default function ProductPreviewModal({ productId, customerId, cartVendor,
       }}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
         style={{ width: '100%', maxWidth: '400px', maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}
       >
         <LightCard
