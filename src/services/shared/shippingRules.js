@@ -16,8 +16,7 @@ function normaliseShipping(entry) {
 }
 
 function tidyShippingCode(code) {
-  const text = String(code);
-  text.trim();
+  const text = String(code).trim();
   return text;
 }
 
