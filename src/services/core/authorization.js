@@ -6,7 +6,7 @@ function getEffectiveAuthorization(customerAuth, merchantLimit, platformLimit) {
 
 function isTransactionPermitted(transactionAmount, effectiveAuthorization) {
   if (typeof transactionAmount !== 'number' || Number.isNaN(transactionAmount) || transactionAmount < 0) return false;
-  if (typeof effectiveAuthorization !== 'number' || isNaN(effectiveAuthorization) || effectiveAuthorization < 0) return false;
+  if (typeof effectiveAuthorization !== 'number' || Number.isNaN(effectiveAuthorization) || effectiveAuthorization < 0) return false;
   return transactionAmount <= effectiveAuthorization;
 }
 
