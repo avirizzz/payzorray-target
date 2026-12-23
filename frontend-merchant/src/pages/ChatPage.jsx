@@ -511,7 +511,7 @@ export default function ChatPage() {
                 type="button"
                 onClick={() => {
                   setMessages((m) => [...m, { role: 'user', content: 'Suggest campaigns from my data' }]);
-                  handleCampaignAction({ key: 'suggest' });
+                  void handleCampaignAction({ key: 'suggest' });
                 }}
                 className="ask-btn press-on-active"
               >
