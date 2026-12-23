@@ -19,8 +19,32 @@ export function getBulkInvoiceUrl(approvalId, customerId) {
   return `${API_BASE_URL}/commerce/orders/by-approval/${encodeURIComponent(approvalId)}/invoice?customer_id=${encodeURIComponent(customerId)}`;
 }
 
+const API_PATH_RE = /^\/[A-Za-z0-9\-._~!$&'()*+,;=:@/?%#]*$/;
+
+function isValidApiPath(path) {
+  if (typeof path !== 'string' || !API_PATH_RE.test(path)) return false;
+  const pathname = path.split(/[?#]/, 1)[0];
+  return pathname.split('/').every((segment) => {
+    let decoded;
+    try {
+      decoded = decodeURIComponent(segment);
+    } catch {
+      return false;
+    }
+    return decoded !== '.' && decoded !== '..' && !decoded.includes('\\');
+  });
+}
+
 export async function apiFetch(path, options = {}) {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  if (!isValidApiPath(path)) {
+    throw new Error('Invalid API path');
+  }
+  const baseUrl = new URL(API_BASE_URL, globalThis.location?.origin);
+  const url = new URL(`${API_BASE_URL}${path}`, baseUrl);
+  if (url.origin !== baseUrl.origin) {
+    throw new Error('Invalid API path');
+  }
+  const res = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
