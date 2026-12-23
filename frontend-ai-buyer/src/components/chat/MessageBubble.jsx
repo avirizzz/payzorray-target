@@ -389,6 +389,7 @@ function FeedbackRow({ message, customerId, messageFeedback }) {
 
   const handleVote = async (next) => {
     if (!customerId || busy) return;
+    const previousVote = vote;
     const resolved = vote === next ? null : next;
     setVote(resolved);
     messageFeedback?.set(message, resolved);
@@ -398,8 +399,8 @@ function FeedbackRow({ message, customerId, messageFeedback }) {
       setVote(result.vote);
       messageFeedback?.set(message, result.vote);
     } catch {
-      setVote(vote);
-      messageFeedback?.set(message, vote);
+      setVote(previousVote);
+      messageFeedback?.set(message, previousVote);
     } finally {
       setBusy(false);
     }
