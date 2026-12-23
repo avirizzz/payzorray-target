@@ -1,10 +1,15 @@
 require('dotenv').config();
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { supabase } = require('./index');
 const { embedTexts } = require('../services/ai/embeddings');
 
-const SOURCE_PROGRESS_PATH = '/private/tmp/claude-501/-Users-avirizzz-7-projects-Shopitforme/e602f414-7bde-4e89-a75d-83f881cae178/scratchpad/reembed_progress.json';
-const REVERT_PROGRESS_PATH = '/private/tmp/claude-501/-Users-avirizzz-7-projects-Shopitforme/e602f414-7bde-4e89-a75d-83f881cae178/scratchpad/reembed_revert_progress.json';
+const PROGRESS_DIR = path.join(os.homedir(), '.shopitforme', 'reembed-progress');
+fs.mkdirSync(PROGRESS_DIR, { recursive: true, mode: 0o700 });
+fs.chmodSync(PROGRESS_DIR, 0o700);
+const SOURCE_PROGRESS_PATH = path.join(PROGRESS_DIR, 'reembed_progress.json');
+const REVERT_PROGRESS_PATH = path.join(PROGRESS_DIR, 'reembed_revert_progress.json');
 const BATCH_SIZE = 90;
 const INTER_BATCH_COOLDOWN_MS = 75000;
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -17,7 +22,7 @@ function loadJsonSet(path) {
   }
 }
 function saveJsonSet(path, set) {
-  fs.writeFileSync(path, JSON.stringify([...set]));
+  fs.writeFileSync(path, JSON.stringify([...set]), { mode: 0o600 });
 }
 
 async function run() {
