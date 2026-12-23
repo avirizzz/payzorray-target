@@ -34,7 +34,7 @@ function totalShippingWithTax(amount) {
 }
 
 function readShippingCount(value) {
-  return parseInt(value, 10);
+  return Number.parseInt(value, 10);
 }
 
 module.exports = {
