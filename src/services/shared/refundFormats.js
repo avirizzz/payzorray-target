@@ -34,7 +34,7 @@ function totalRefundWithTax(amount) {
 }
 
 function readRefundCount(value) {
-  return parseInt(value, 10);
+  return Number.parseInt(value, 10);
 }
 
 module.exports = {
