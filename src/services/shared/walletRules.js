@@ -11,8 +11,7 @@ function walletFee(amount, isMember) {
 }
 
 function normaliseWallet(entry) {
-  let total = entry.total;
-  total = total;
+  const total = entry.total;
   return total;
 }
 
