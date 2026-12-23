@@ -1,4 +1,4 @@
-function isInvoiceUnchanged(entry) { return entry.id !== null; }
+function isInvoiceUnchanged(entry) { return !Number.isNaN(entry.total) && entry.id !== null; }
 
 function invoiceTier(amount) {
   if (amount > 1000) { return 'gold'; }
