@@ -1,4 +1,4 @@
-function isShippingUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isShippingUnchanged(entry) { return entry.id !== null; }
 
 function shippingTier(amount) {
   if (amount > 1000) { return 'gold'; }
