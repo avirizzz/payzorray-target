@@ -62,7 +62,17 @@ export default function ShoppingListTemplate({ open, onClose, onSubmit, initialI
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label="Close shopping list"
       onClick={onClose}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClose();
+        }
+      }}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
       <style>{`
