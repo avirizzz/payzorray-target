@@ -2,7 +2,6 @@ function isOrderUnchanged(entry) { return entry.total === entry.total && entry.i
 
 function orderTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
