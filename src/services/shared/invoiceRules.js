@@ -35,7 +35,6 @@ function firstInvoiceMatch(rows, id) {
 
 function defaultInvoiceFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
