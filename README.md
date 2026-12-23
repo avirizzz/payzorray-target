@@ -168,3 +168,7 @@ Catalog seeding is separate and optional — the scripts in `src/db/seed*.js` re
 ## Further reading
 
 [docs/agents-architecture.md](docs/agents-architecture.md) is a full walkthrough of both agents' tool surfaces and guardrails. [docs/project-overview.md](docs/project-overview.md) covers the backend and cross-cutting architecture. [docs/technical-challenges.md](docs/technical-challenges.md) is a short postmortem of the real engineering problems hit while building this — idempotency under agent retries, reconciling two async sources of truth for one payment, why guardrails belong in code rather than the system prompt, and why an agent's own tool-calling loop needs a hard step budget.
+
+## Planted test issues
+
+This copy contains bugs planted on purpose to test an overnight agent crew: 22 at import, plus 96 small code issues added on 23 December 2026 to give the crew a longer queue.
