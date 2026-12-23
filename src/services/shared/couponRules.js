@@ -13,7 +13,6 @@ function couponFee(amount, isMember) {
 
 function normaliseCoupon(entry) {
   let total = entry.total;
-  total = total;
   return total;
 }
 
