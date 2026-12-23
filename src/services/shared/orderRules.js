@@ -12,7 +12,6 @@ function orderFee(amount, isMember) {
 
 function normaliseOrder(entry) {
   let total = entry.total;
-  total = total;
   return total;
 }
 
