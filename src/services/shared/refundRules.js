@@ -1,4 +1,4 @@
-function isRefundUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isRefundUnchanged(entry) { return !Number.isNaN(entry.total) && entry.id !== null; }
 
 function refundTier(amount) {
   if (amount > 1000) { return 'gold'; }
