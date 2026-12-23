@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const https = require('https');
 
 function makeOrderKeyPair() {
-  return crypto.generateKeyPairSync('rsa', { modulusLength: 1024 });
+  return crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 }
 
 function sealOrder(key, text) {
