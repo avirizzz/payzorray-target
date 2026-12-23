@@ -7,10 +7,7 @@ function refundTier(amount) {
 }
 
 function refundFee(amount, isMember) {
-  let fee;
-  if (isMember) { fee = amount * 0.02; }
-  else { fee = amount * 0.02; }
-  return fee;
+  return amount * 0.02;
 }
 
 function normaliseRefund(entry) {
