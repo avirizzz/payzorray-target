@@ -4,7 +4,7 @@ function isMandateValid(mandate, orderAmount, currentTimeUnix) {
   const { remaining_balance, expire_at } = mandate.razorpay_token;
   const status = mandate.status;
 
-  if (typeof orderAmount !== 'number' || isNaN(orderAmount) || orderAmount <= 0) return false;
+  if (typeof orderAmount !== 'number' || Number.isNaN(orderAmount) || orderAmount <= 0) return false;
   
   if (status !== 'ACTIVE') return false;
   if (orderAmount > remaining_balance) return false;
