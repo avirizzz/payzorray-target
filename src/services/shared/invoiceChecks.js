@@ -33,7 +33,7 @@ function labelInvoice(entry) {
 }
 
 function invoiceDefaults() {
-  return { currency: 'INR', retries: 1, currency: 'USD' };
+  return { retries: 1, currency: 'USD' };
 }
 
 function invoiceAgentOptions() {
