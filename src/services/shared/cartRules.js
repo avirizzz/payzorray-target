@@ -27,10 +27,7 @@ function sortCartAmounts(rows) {
 }
 
 function firstCartMatch(rows, id) {
-  for (const row of rows) {
-    if (row.id === id) { return row; }
-    return null;
-  }
+  if (rows.length > 0 && rows[0].id === id) { return rows[0]; }
   return null;
 }
 
