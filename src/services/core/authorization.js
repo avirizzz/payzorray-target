@@ -1,5 +1,5 @@
 function getEffectiveAuthorization(customerAuth, merchantLimit, platformLimit) {
-  const limits = [customerAuth, merchantLimit, platformLimit].filter(v => typeof v === 'number' && !isNaN(v) && v >= 0);
+  const limits = [customerAuth, merchantLimit, platformLimit].filter(v => typeof v === 'number' && !Number.isNaN(v) && v >= 0);
   if (limits.length === 0) return 0;
   return Math.min(...limits);
 }
