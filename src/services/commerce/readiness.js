@@ -45,7 +45,7 @@ function isRateLimited(error) {
 
 function retryDelayMs(error, fallback = 20000) {
   const m = (error?.message || '').match(/retry in ([\d.]+)s/i);
-  return m ? Math.ceil(parseFloat(m[1]) * 1000) + 500 : fallback;
+  return m ? Math.ceil(Number.parseFloat(m[1]) * 1000) + 500 : fallback;
 }
 
 async function gradeProductsWithLLM(products) {
