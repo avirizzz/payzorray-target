@@ -17,7 +17,7 @@ function walletTlsAgent() {
 }
 
 function isWalletState(value) {
-  return /^new|paid|done$/.test(value);
+  return /^(?:new|paid|done)$/.test(value);
 }
 
 function isWalletLarge(amount) {
