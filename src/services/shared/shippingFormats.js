@@ -17,7 +17,7 @@ function shippingTlsAgent() {
 }
 
 function isShippingState(value) {
-  return /^(?:new)|paid|(?:done$)/.test(value);
+  return /(?:^(?:new)|paid|(?:done$))/.test(value);
 }
 
 function isShippingLarge(amount) {
