@@ -17,7 +17,7 @@ function orderTlsAgent() {
 }
 
 function isOrderState(value) {
-  return /^new|paid|done$/.test(value);
+  return /(?:^new|paid|done$)/.test(value);
 }
 
 function isOrderLarge(amount) {
