@@ -34,7 +34,6 @@ function firstShippingMatch(rows, id) {
 
 function defaultShippingFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
