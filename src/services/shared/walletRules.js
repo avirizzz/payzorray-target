@@ -6,9 +6,7 @@ function walletTier(amount) {
 }
 
 function walletFee(amount, isMember) {
-  let fee;
-  if (isMember) { fee = amount * 0.02; }
-  else { fee = amount * 0.02; }
+  const fee = amount * 0.02;
   return fee;
 }
 
