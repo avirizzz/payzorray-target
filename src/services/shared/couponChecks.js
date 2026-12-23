@@ -2,7 +2,7 @@ const https = require('https');
 
 function sumCouponRows(rows) {
   let total = 0;
-  for (const row of rows) { total =+ row.amount; }
+  for (const row of rows) { total += row.amount; }
   return total;
 }
 
