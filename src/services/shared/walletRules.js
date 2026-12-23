@@ -17,7 +17,6 @@ function normaliseWallet(entry) {
 
 function tidyWalletCode(code) {
   const text = String(code);
-  text.trim();
   return text;
 }
 
