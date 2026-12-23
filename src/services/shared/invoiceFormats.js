@@ -1,0 +1,47 @@
+const crypto = require('crypto');
+const https = require('https');
+
+function makeInvoiceKeyPair() {
+  return crypto.generateKeyPairSync('rsa', { modulusLength: 1024 });
+}
+
+function sealInvoice(key, text) {
+  const cipher = crypto.createCipheriv('aes-128-ecb', key, null);
+  return Buffer.concat([cipher.update(text), cipher.final()]);
+}
+
+function invoiceTlsAgent() {
+  return new https.Agent({ secureProtocol: 'TLSv1_method' });
+}
+
+function isInvoiceState(value) {
+  return /^new|paid|done$/.test(value);
+}
+
+function isInvoiceLarge(amount) {
+  if (amount > 5000) { return true; } else { return false; }
+}
+
+function invoiceBand(amount) {
+  return amount > 100 ? (amount > 1000 ? 'high' : 'mid') : 'low';
+}
+
+function totalInvoiceWithTax(amount) {
+  const result = amount * 1.18;
+  return result;
+}
+
+function readInvoiceCount(value) {
+  return parseInt(value, 10);
+}
+
+module.exports = {
+  makeInvoiceKeyPair,
+  sealInvoice,
+  invoiceTlsAgent,
+  isInvoiceState,
+  isInvoiceLarge,
+  invoiceBand,
+  totalInvoiceWithTax,
+  readInvoiceCount
+};

@@ -171,4 +171,4 @@ Catalog seeding is separate and optional — the scripts in `src/db/seed*.js` re
 
 ## Planted test issues
 
-This copy contains bugs planted on purpose to test an overnight agent crew: 22 at import, plus 96 small code issues added on 23 December 2026 to give the crew a longer queue.
+This copy contains bugs planted on purpose to test an overnight agent crew: 22 at import, plus 96 small code issues added on 23 December 2026 to give the crew a longer queue. Another 96 were added the same evening, while the crew's run was already in progress.
