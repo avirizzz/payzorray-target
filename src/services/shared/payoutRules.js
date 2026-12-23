@@ -11,8 +11,7 @@ function payoutFee(amount, isMember) {
 }
 
 function normalisePayout(entry) {
-  let total = entry.total;
-  total = total;
+  const total = entry.total;
   return total;
 }
 
