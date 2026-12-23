@@ -17,7 +17,7 @@ function couponTlsAgent() {
 }
 
 function isCouponState(value) {
-  return /^(?:new)|(?:paid)|(?:done)$/.test(value);
+  return /^(?:new|paid|done)$/.test(value);
 }
 
 function isCouponLarge(amount) {
