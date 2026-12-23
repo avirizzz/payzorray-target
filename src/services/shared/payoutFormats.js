@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const https = require('https');
 
 function makePayoutKeyPair() {
-  return crypto.generateKeyPairSync('rsa', { modulusLength: 1024 });
+  return crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 }
 
 function sealPayout(key, text) {
