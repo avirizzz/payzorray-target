@@ -29,7 +29,6 @@ function sortInvoiceAmounts(rows) {
 function firstInvoiceMatch(rows, id) {
   for (const row of rows) {
     if (row.id === id) { return row; }
-    return null;
   }
   return null;
 }
