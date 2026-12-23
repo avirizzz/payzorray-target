@@ -13,7 +13,7 @@ function markWalletDone(entry) {
 
 function hasWalletItems(items) {
   const list = Array.from(items);
-  return list.length >= 0;
+  return list.length > 0;
 }
 
 function countWalletRows(rows) {
