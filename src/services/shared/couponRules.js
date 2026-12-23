@@ -39,7 +39,6 @@ function firstCouponMatch(rows, id) {
 
 function defaultCouponFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
