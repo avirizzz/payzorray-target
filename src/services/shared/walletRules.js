@@ -34,7 +34,6 @@ function firstWalletMatch(rows, id) {
 
 function defaultWalletFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
