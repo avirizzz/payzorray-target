@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getShippingOptions } from '../../api/commerce';
 import CouponPicker from './CouponPicker';
 import { CheckIcon, MapPinIcon } from '../ui/icons';
@@ -23,6 +23,7 @@ export default function CartCheckoutModal({ cart, address, customerId, onConfirm
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [coupon, setCoupon] = useState(null);
+  const modalRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,6 +48,14 @@ export default function CartCheckoutModal({ cart, address, customerId, onConfirm
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cart, address.id, customerId]);
 
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (modalRef.current && !modalRef.current.contains(event.target)) onCancel();
+    }
+    document.addEventListener('click', handleOutsideClick);
+    return () => document.removeEventListener('click', handleOutsideClick);
+  }, [onCancel]);
+
   const itemsSubtotal = cart.items.reduce((sum, it) => sum + it.product.price * it.quantity, 0);
   const shippingForSpeed = shippingBySpeed?.[speed] || [];
   const shippingTotal = shippingForSpeed.reduce((sum, s) => sum + s.cost, 0);
@@ -65,13 +74,7 @@ export default function CartCheckoutModal({ cart, address, customerId, onConfirm
     <div
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
-      <button
-        type="button"
-        aria-label="Close checkout"
-        onClick={onCancel}
-        style={{ position: 'absolute', inset: 0, background: 'rgba(1,38,82,0.65)', border: 'none', padding: 0, margin: 0, cursor: 'default' }}
-      />
-      <div style={{ position: 'relative', maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
+      <div ref={modalRef} style={{ position: 'relative', maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
         <LightCard
           title="Cart Checkout"
           badge={`${cart.items.length} item${cart.items.length > 1 ? 's' : ''}`}
