@@ -72,7 +72,7 @@ router.post('/razorpay', express.raw({ type: 'application/json' }), async (req, 
     if (eventId) await saveIdempotentResult(`webhook_${eventName}`, result).catch((err) => console.warn(`[webhook] failed to save idempotency record: ${err.message}`));
     res.status(200).json({ ok: true });
   } catch (error) {
-    console.error(`[webhook] processing failed for event ${eventName}:`, error);
+    console.error(`[webhook] processing failed for event ${String(eventName).replace(/[\r\n]/g, ' ')}:`, error);
     res.status(500).json({ error: errorMessage(error) });
   }
 });
