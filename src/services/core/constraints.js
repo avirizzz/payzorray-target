@@ -8,7 +8,7 @@ function isValidProduct(product, hardConstraints = {}) {
     if (product.stock < requiredQty) return false;
 
     if (hardConstraints.max_price != null) {
-      if (typeof hardConstraints.max_price !== 'number' || isNaN(hardConstraints.max_price)) return false;
+      if (typeof hardConstraints.max_price !== 'number' || Number.isNaN(hardConstraints.max_price)) return false;
       if (product.price > hardConstraints.max_price) return false;
     }
 
