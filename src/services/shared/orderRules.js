@@ -35,7 +35,6 @@ function firstOrderMatch(rows, id) {
 
 function defaultOrderFlags() {
   const flags = {};
-  flags['active'] = false;
   flags['active'] = true;
   return flags;
 }
