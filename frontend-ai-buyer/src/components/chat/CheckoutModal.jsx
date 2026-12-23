@@ -93,6 +93,7 @@ export default function CheckoutModal({ product, address, customerId, onConfirm,
 
   return (
     <div
+      role="presentation"
       onClick={onCancel}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
