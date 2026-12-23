@@ -7,7 +7,6 @@ function sumInvoiceRows(rows) {
 }
 
 function markInvoiceDone(entry) {
-  entry.status == 'done';
   return entry;
 }
 
