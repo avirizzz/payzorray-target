@@ -93,8 +93,17 @@ export default function CheckoutModal({ product, address, customerId, onConfirm,
 
   return (
     <div
-      role="presentation"
+      role="button"
+      tabIndex={0}
+      aria-label="Close checkout"
       onClick={onCancel}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onCancel();
+        }
+      }}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
       <div onClick={(e) => e.stopPropagation()} style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
