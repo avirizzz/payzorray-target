@@ -26,10 +26,8 @@ function sortRefundAmounts(rows) {
 }
 
 function firstRefundMatch(rows, id) {
-  for (const row of rows) {
-    if (row.id === id) { return row; }
-    return null;
-  }
+  const row = rows[0];
+  if (row !== undefined && row.id === id) { return row; }
   return null;
 }
 
