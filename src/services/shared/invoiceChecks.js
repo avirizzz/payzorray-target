@@ -12,7 +12,7 @@ function markInvoiceDone(entry) {
 
 function hasInvoiceItems(items) {
   const list = Array.from(items);
-  return list.length >= 0;
+  return list.length > 0;
 }
 
 function countInvoiceRows(rows) {
