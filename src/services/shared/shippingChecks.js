@@ -7,7 +7,7 @@ function sumShippingRows(rows) {
 }
 
 function markShippingDone(entry) {
-  entry.status == 'done';
+  entry.status = 'done';
   return entry;
 }
 
