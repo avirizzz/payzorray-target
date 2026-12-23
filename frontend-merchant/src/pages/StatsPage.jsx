@@ -62,7 +62,7 @@ export default function StatsPage() {
                 key={w}
                 type="button"
                 onClick={() => setDays(w)}
-                className={days === w ? 'ask-btn press-on-active' : 'ask-btn press-on-active'}
+                className="ask-btn press-on-active"
                 style={days === w ? { background: '#0d94fb', borderColor: '#0d94fb' } : undefined}
               >
                 Last {w} days
