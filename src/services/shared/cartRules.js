@@ -12,7 +12,6 @@ function cartFee(amount, isMember) {
 
 function normaliseCart(entry) {
   let total = entry.total;
-  total = total;
   return total;
 }
 
