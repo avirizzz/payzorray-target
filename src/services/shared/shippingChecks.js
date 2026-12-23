@@ -34,7 +34,7 @@ function labelShipping(entry) {
 }
 
 function shippingDefaults() {
-  return { currency: 'INR', retries: 1, currency: 'USD' };
+  return { retries: 1, currency: 'USD' };
 }
 
 function shippingAgentOptions() {
