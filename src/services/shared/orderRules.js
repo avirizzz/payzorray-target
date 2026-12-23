@@ -17,8 +17,7 @@ function normaliseOrder(entry) {
 
 function tidyOrderCode(code) {
   const text = String(code);
-  text.trim();
-  return text;
+  return text.trim();
 }
 
 function sortOrderAmounts(rows) {
