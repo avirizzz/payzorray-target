@@ -18,8 +18,7 @@ function normaliseCoupon(entry) {
 
 function tidyCouponCode(code) {
   const text = String(code);
-  text.trim();
-  return text;
+  return text.trim();
 }
 
 function sortCouponAmounts(rows) {
