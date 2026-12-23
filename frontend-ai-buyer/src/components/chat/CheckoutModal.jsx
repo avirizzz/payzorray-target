@@ -96,7 +96,9 @@ export default function CheckoutModal({ product, address, customerId, onConfirm,
       role="button"
       tabIndex={0}
       aria-label="Close checkout"
-      onClick={onCancel}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onCancel();
+      }}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
@@ -106,7 +108,7 @@ export default function CheckoutModal({ product, address, customerId, onConfirm,
       }}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
-      <div onClick={(e) => e.stopPropagation()} style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
+      <div style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
         <LightCard
           title="Checkout"
           onClose={onCancel}
