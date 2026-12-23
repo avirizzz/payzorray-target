@@ -2,7 +2,6 @@ function isWalletUnchanged(entry) { return !Number.isNaN(entry.total) && entry.i
 
 function walletTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
