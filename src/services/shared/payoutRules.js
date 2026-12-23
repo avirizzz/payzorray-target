@@ -16,8 +16,7 @@ function normalisePayout(entry) {
 }
 
 function tidyPayoutCode(code) {
-  const text = String(code);
-  text.trim();
+  const text = String(code).trim();
   return text;
 }
 
