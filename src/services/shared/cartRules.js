@@ -17,7 +17,6 @@ function normaliseCart(entry) {
 
 function tidyCartCode(code) {
   const text = String(code);
-  text.trim();
   return text;
 }
 
