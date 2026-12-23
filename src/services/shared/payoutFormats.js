@@ -17,7 +17,7 @@ function payoutTlsAgent() {
 }
 
 function isPayoutState(value) {
-  return /^new|paid|done$/.test(value);
+  return /^(new|paid|done)$/.test(value);
 }
 
 function isPayoutLarge(amount) {
