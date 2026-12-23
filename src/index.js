@@ -13,6 +13,7 @@ const merchantRoutes = require('./routes/merchant');
 const observabilityRoutes = require('./routes/observability');
 
 const app = express();
+app.disable('x-powered-by');
 
 // cors treats ['*'] as a literal origin, not a wildcard.
 const allowedOriginsEnv = process.env.ALLOWED_ORIGINS;
