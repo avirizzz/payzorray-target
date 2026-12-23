@@ -17,7 +17,7 @@ function invoiceTlsAgent() {
 }
 
 function isInvoiceState(value) {
-  return /^new|paid|done$/.test(value);
+  return /^(?:new|paid|done)$/.test(value);
 }
 
 function isInvoiceLarge(amount) {
