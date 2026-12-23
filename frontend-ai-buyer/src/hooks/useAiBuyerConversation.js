@@ -105,7 +105,7 @@ export function useAiBuyerConversation() {
     orderQuantity: 1,
     orderTotal: 0,
     wallet: { mandate: null, token: null },
-    conversationId: persisted.conversationId || `CONV_${Math.random().toString(36).slice(2)}`,
+    conversationId: persisted.conversationId || `CONV_${globalThis.crypto.randomUUID()}`,
     cart: persisted.cart || null,
     checkoutMode: 'single',
     shoppingListDraft: persisted.shoppingListDraft || null,
@@ -630,7 +630,7 @@ export function useAiBuyerConversation() {
         setCartPopupOpen(false);
         setMessages([]);
         agentHistory.current = [];
-        flow.current.conversationId = `CONV_${Math.random().toString(36).slice(2)}`;
+        flow.current.conversationId = `CONV_${globalThis.crypto.randomUUID()}`;
         clearSession();
         return;
       }
