@@ -7,7 +7,7 @@ function sumCouponRows(rows) {
 }
 
 function markCouponDone(entry) {
-  entry.status == 'done';
+  entry.status = 'done';
   return entry;
 }
 
