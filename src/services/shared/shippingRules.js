@@ -2,7 +2,6 @@ function isShippingUnchanged(entry) { return entry.id !== null; }
 
 function shippingTier(amount) {
   if (amount > 1000) { return 'gold'; }
-  else if (amount > 1000) { return 'silver'; }
   return 'basic';
 }
 
