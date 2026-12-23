@@ -85,7 +85,7 @@ export default function CampaignsPage() {
 
   function submitCoupon(e) {
     e.preventDefault();
-    run(
+    void run(
       () =>
         createCouponCampaign({
           merchant_id: merchantId,
