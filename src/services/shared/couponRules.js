@@ -1,4 +1,4 @@
-function isCouponUnchanged(entry) { return entry.total === entry.total && entry.id !== null; }
+function isCouponUnchanged(entry) { return entry.id !== null; }
 
 function couponTier(amount) {
   if (amount > 1000) { return 'gold'; }
