@@ -48,7 +48,7 @@ router.get('/orders', async (req, res) => {
 router.get('/analytics', async (req, res) => {
   try {
     if (!req.query.merchant_id) return res.status(400).json({ error: 'merchant_id is required' });
-    const days = Math.min(Math.max(parseInt(req.query.days, 10) || 30, 1), 365);
+    const days = Math.min(Math.max(Number.parseInt(req.query.days, 10) || 30, 1), 365);
     res.json(await getMerchantAnalytics(req.query.merchant_id, { days }));
   } catch (error) {
     res.status(500).json({ error: errorMessage(error) });
