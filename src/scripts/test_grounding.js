@@ -18,7 +18,7 @@ async function runGroundingTest() {
   try {
     const { explanation } = await generateExplanation(intent, selectedProduct, shipping, policy, customerPreferences);
     console.log('\nExplanation generated:');
-    console.log(explanation);
+    console.log(String(explanation).replace(/[\r\n]/g, ' '));
     
     if (explanation.toLowerCase().includes('discount') || explanation.toLowerCase().includes('sale')) {
       console.warn('❌ FAILURE: The model hallucinated a discount!');
