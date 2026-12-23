@@ -7,7 +7,6 @@ function sumCartRows(rows) {
 }
 
 function markCartDone(entry) {
-  entry.status == 'done';
   return entry;
 }
 
