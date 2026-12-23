@@ -18,7 +18,7 @@ function hasRefundItems(items) {
 
 function countRefundRows(rows) {
   let count = 0;
-  for (const row of rows) { if (row) { count = count++; } }
+  for (const row of rows) { if (row) { count++; } }
   return count;
 }
 
