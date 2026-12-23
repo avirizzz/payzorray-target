@@ -116,9 +116,9 @@ async function getCatalogFacets() {
   }
 
   return {
-    categories: [...categories].sort(),
-    manufacturers: [...manufacturers].sort(),
-    tags: [...tags].sort()
+    categories: [...categories].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
+    manufacturers: [...manufacturers].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
+    tags: [...tags].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
   };
 }
 
