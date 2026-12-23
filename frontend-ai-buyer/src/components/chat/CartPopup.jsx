@@ -10,19 +10,15 @@ export default function CartPopup({ cart, onRemove, onQtyChange, onCheckout, onC
 
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-label="Close cart"
-      onClick={onClose}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClose();
-        }
-      }}
       style={{ position: 'fixed', inset: 0, background: 'rgba(1,38,82,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: 'var(--space-2)' }}
     >
-      <div onClick={(e) => e.stopPropagation()} style={{ maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
+      <button
+        type="button"
+        aria-label="Close cart"
+        onClick={onClose}
+        style={{ position: 'absolute', inset: 0, background: 'transparent', border: 'none', padding: 0, margin: 0, cursor: 'default' }}
+      />
+      <div style={{ position: 'relative', maxHeight: '88vh', overflowY: 'auto', borderRadius: 'var(--radius-lg)' }}>
         <LightCard
           title="Your Cart"
           badge={merchantName(cart.merchantId)}
