@@ -17,8 +17,7 @@ function normaliseInvoice(entry) {
 
 function tidyInvoiceCode(code) {
   const text = String(code);
-  text.trim();
-  return text;
+  return text.trim();
 }
 
 function sortInvoiceAmounts(rows) {
