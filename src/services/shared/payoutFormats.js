@@ -6,8 +6,10 @@ function makePayoutKeyPair() {
 }
 
 function sealPayout(key, text) {
-  const cipher = crypto.createCipheriv('aes-128-ecb', key, null);
-  return Buffer.concat([cipher.update(text), cipher.final()]);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-128-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(text), cipher.final()]);
+  return Buffer.concat([iv, encrypted, cipher.getAuthTag()]);
 }
 
 function payoutTlsAgent() {
